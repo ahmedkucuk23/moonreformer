@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Mita Agency - Marketing Agency",
-  description: "Professional marketing agency delivering results-driven campaigns and creative solutions.",
+  title: "Moon Reformer Pilates | Premium Pilates Studio Sarajevo",
+  description: "Unaprijedite svoj trening u Moon Reformer Pilates studiju u srcu Sarajeva. Stručni instruktori, personalizovana briga i miran ambijent u Starom Gradu. | Elevate your practice with premium Reformer Pilates in Sarajevo.",
+  keywords: ["pilates", "reformer pilates", "sarajevo", "fitness", "wellness", "pilates studio", "trening", "vježbanje"],
+  openGraph: {
+    title: "Moon Reformer Pilates | Premium Pilates Studio Sarajevo",
+    description: "Mjesto gdje se snaga, pokret i mir susreću. Premium Reformer Pilates u srcu Sarajeva.",
+    type: "website",
+    locale: "bs_BA",
+    alternateLocale: "en_US",
+  },
 };
 
 export default function RootLayout({
@@ -15,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="bs">
+      <body>{children}</body>
     </html>
   );
 }

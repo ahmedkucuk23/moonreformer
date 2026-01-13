@@ -6,36 +6,228 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   ArrowRight, 
-  Sparkles, 
-  Bot, 
-  BarChart3, 
-  Megaphone, 
-  Zap,
-  Play,
-  CheckCircle2,
-  ArrowUpRight,
-  MessageSquare,
-  TrendingUp,
-  Target,
-  Cpu,
-  BrainCircuit,
-  Rocket,
+  MapPin,
+  Clock,
+  Mail,
   Menu,
   X,
-  Facebook,
-  Twitter,
-  Youtube,
   Instagram,
-  Linkedin
+  Users,
+  User,
+  Heart,
+  Sparkles,
+  Check,
+  ChevronDown,
+  Train,
+  Car,
+  Footprints,
+  Globe
 } from "lucide-react";
 
-const socialLinks = [
-  { href: "https://www.facebook.com/MITAgroupBiH", icon: Facebook, label: "Facebook" },
-  { href: "https://twitter.com/MITAGroup", icon: Twitter, label: "X (Twitter)" },
-  { href: "https://www.youtube.com/user/mitaedina", icon: Youtube, label: "YouTube" },
-  { href: "https://www.instagram.com/mita_group/", icon: Instagram, label: "Instagram" },
-  { href: "https://www.linkedin.com/company/mita-group-sarajevo/", icon: Linkedin, label: "LinkedIn" },
-];
+type Language = "bs" | "en";
+
+const translations = {
+  bs: {
+    // Navigation
+    nav: {
+      about: "O nama",
+      services: "Usluge",
+      location: "Lokacija",
+      contact: "Kontakt",
+    },
+    // Hero
+    hero: {
+      tagline: "Pilates Reformer",
+      title: "Unaprijedite svoj trening pod vodstvom premium studija",
+      subtitle: "Premium Reformer Pilates u srcu Sarajeva. Mjesto gdje se snaga, pokret i mir susreću.",
+      cta: "Rezervišite trening",
+      learnMore: "Saznajte više",
+    },
+    // About
+    about: {
+      label: "O nama",
+      title: "Dobrodošli u Moon Reformer Pilates Studio",
+      intro: "Mjesto gdje se snaga, pokret i mir susreću. Smješten u srcu Starog Grada u Sarajevu, u mirnom i inspirativnom okruženju idealnom za fokus, pokret i obnovu energije.",
+      description: "Naš studio nastao je iz želje da klijentima ponudimo vrhunsko iskustvo reformer pilatesa, uz poseban naglasak na kvalitet, sigurnost i individualni pristup. Vjerujemo da najbolji rezultati dolaze iz manjih grupa, zato su naši treninzi dizajnirani tako da svakom polazniku omogućimo dovoljno prostora, pažnje i preciznih uputa.",
+      instructors: "Stručni instruktori",
+      instructorsDesc: "Iskusni profesionalci",
+      care: "Personalizovana briga",
+      careDesc: "Prilagođeno vašim potrebama",
+      philosophyTitle: "Naša filozofija",
+      philosophy: [
+        "Preciznost u svakom pokretu",
+        "Svjesna veza između tijela i daha",
+        "Holistički pristup treningu",
+        "Čistoća, red i lijep ambijent"
+      ],
+      poweredBy: "Powered by",
+    },
+    // Services
+    services: {
+      label: "Naše usluge",
+      title: "Pilates Reformer treninzi",
+      subtitle: "Dizajnirani za sve vaše potrebe",
+      group: {
+        title: "Grupni trening",
+        ratio: "4:1 omjer za personalnu pažnju",
+        dropIn: "Drop-in (1 čas)",
+        sessions4: "4 časa",
+        sessions8: "8 časova",
+        sessions12: "12 časova",
+      },
+      friends: {
+        title: "Grupni trening sa prijateljima",
+        desc: "Fiksni termin, vaši prijatelji, maksimalno 4 osobe",
+        sessions4: "4 časa",
+        sessions8: "8 časova",
+        sessions12: "12 časova",
+      },
+      private: {
+        title: "Privatni časovi",
+        desc: "Individualna instrukcija prilagođena vašim potrebama",
+        dropIn: "Drop-in (1 čas)",
+        sessions4: "4 časa",
+        sessions8: "8 časova",
+        sessions12: "12 časova",
+      },
+      duration: "Svi treninzi traju 50-60 minuta",
+      premium: "Premium verzija dostupna",
+      appBooking: "Rezervacije putem aplikacije",
+      appBookingDesc: "Kada se upišete, sve treninge rezervišete putem besplatne mobilne aplikacije za jednostavno i fleksibilno upravljanje treninzima.",
+    },
+    // Location
+    location: {
+      label: "Posjetite nas",
+      title: "Posjetite naš studio",
+      subtitle: "Naš cilj je jednostavan: da svaki trening bude vaš mali bijeg, trenutak za sebe i korak bliže snažnijem, uspravnijem i zdravijem tijelu.",
+      infoTitle: "Informacije o studiju",
+      address: "Adresa",
+      hours: "Radno vrijeme",
+      hoursWeekdays: "Radni dani: 7:00 - 11:00 i 16:00 - 20:00",
+      hoursSunday: "Nedjelja: 10:00 - 13:00",
+      email: "Email",
+      directionsTitle: "Kako doći do nas?",
+      directionsIntro: "Studio se nalazi na adresi Mula Mustafa Bašeskije 17, na prvom spratu, u srcu Sarajeva, između Katedrale i pijace Markale.",
+      byTram: "Tramvajem",
+      byTramDesc: "Linijama 1, 2, 3 ili 5 vozite se do stanice Katedrala, 2 minute hoda do studija.",
+      byCar: "Automobilom",
+      byCarDesc: "Javni parkinzi u blizini: BBI Centar (10 min hoda) ili Parking Braća Mulić (2 min hoda).",
+      onFoot: "Pješice",
+      onFootDesc: "Smješten u srcu grada, lako dostupan pješice iz većine centralnih lokacija.",
+    },
+    // CTA
+    cta: {
+      title: "Počnite svoju avanturu",
+      subtitle: "Spremni da transformišete svoje tijelo i um? Rezervišite svoj prvi trening.",
+      contact: "Primamo upite i rezervacije putem Instagrama ili emaila:",
+    },
+    // Footer
+    footer: {
+      tagline: "Mjesto gdje se snaga, pokret i mir susreću.",
+      rights: "© 2024 Moon Reformer Pilates. Sva prava zadržana.",
+    },
+  },
+  en: {
+    // Navigation
+    nav: {
+      about: "About",
+      services: "Services",
+      location: "Location",
+      contact: "Contact",
+    },
+    // Hero
+    hero: {
+      tagline: "Pilates Reformer",
+      title: "Elevate your practice under celestial guidance",
+      subtitle: "Premium Reformer Pilates in the heart of Sarajevo. Where strength, movement, and tranquility meet.",
+      cta: "Book Your Session",
+      learnMore: "Learn More",
+    },
+    // About
+    about: {
+      label: "About Us",
+      title: "Welcome to Moon Reformer Pilates Studio",
+      intro: "A place where strength, movement and tranquility meet. Located in the heart of Sarajevo's Old Town, in a peaceful and inspiring environment ideal for focus, movement and energy renewal.",
+      description: "Our studio was created out of a desire to offer our clients the ultimate reformer Pilates experience, with a special emphasis on quality, safety and an individual approach. We believe that the best results come from smaller groups, which is why our workouts are designed to provide each participant with enough space, attention and precise instructions.",
+      instructors: "Expert Instructors",
+      instructorsDesc: "Certified professionals",
+      care: "Personalized Care",
+      careDesc: "Tailored to your needs",
+      philosophyTitle: "Our Philosophy",
+      philosophy: [
+        "Precision in every movement",
+        "Mindful connection between body and breath",
+        "Holistic approach to wellness",
+        "Premium, serene environment"
+      ],
+      poweredBy: "Powered by",
+    },
+    // Services
+    services: {
+      label: "Our Services",
+      title: "Premium Reformer Pilates",
+      subtitle: "Sessions designed for every level",
+      group: {
+        title: "Group Training",
+        ratio: "4:1 ratio for personalized attention",
+        dropIn: "Drop-in (1 session)",
+        sessions4: "4 sessions",
+        sessions8: "8 sessions",
+        sessions12: "12 sessions",
+      },
+      friends: {
+        title: "Friends Group Training",
+        desc: "Fixed timeslot, your friends, max 4 people",
+        sessions4: "4 sessions",
+        sessions8: "8 sessions",
+        sessions12: "12 sessions",
+      },
+      private: {
+        title: "Private Sessions",
+        desc: "Personalized one-on-one instruction",
+        dropIn: "Drop-in (1 session)",
+        sessions4: "4 sessions",
+        sessions8: "8 sessions",
+        sessions12: "12 sessions",
+      },
+      duration: "All sessions last 50-60 minutes",
+      premium: "Premium upgrade available",
+      appBooking: "Book via Mobile App",
+      appBookingDesc: "Once enrolled, you will book all your sessions through our mobile app for easy and flexible management of your workouts.",
+    },
+    // Location
+    location: {
+      label: "Visit Us",
+      title: "Visit Our Studio",
+      subtitle: "Our goal is simple: for every workout to be your little escape, a moment for yourself and a step closer to a stronger, more upright and healthier body.",
+      infoTitle: "Studio Information",
+      address: "Address",
+      hours: "Studio Hours",
+      hoursWeekdays: "Working days: 7:00 AM - 11:00 AM & 4:00 PM - 8:00 PM",
+      hoursSunday: "Sunday: 10:00 AM - 1:00 PM",
+      email: "Email",
+      directionsTitle: "Getting Here",
+      directionsIntro: "The studio is located at Mula Mustafa Bašeskije 17, on the first floor, in the heart of Sarajevo, between the Cathedral and Markale market.",
+      byTram: "By Tram",
+      byTramDesc: "Take lines 1, 2, 3 or 5 to the Cathedral station, 2-minute walk to the studio.",
+      byCar: "By Car",
+      byCarDesc: "Public parking nearby: BBI Center (10 min walk) or Parking Braća Mulić (2 min walk).",
+      onFoot: "On Foot",
+      onFootDesc: "Located in the heart of the city, easily walkable from most central locations.",
+    },
+    // CTA
+    cta: {
+      title: "Begin Your Journey",
+      subtitle: "Ready to transform your body and mind? Book your first session today.",
+      contact: "We accept inquiries and reservations via Instagram or email:",
+    },
+    // Footer
+    footer: {
+      tagline: "Elevating movement, inspiring transformation.",
+      rights: "© 2024 Moon Reformer Pilates. All rights reserved.",
+    },
+  },
+};
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -51,80 +243,115 @@ const staggerContainer = {
   }
 };
 
-const navLinks = [
-  { href: "/services", label: "Services" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/cyberpunk", label: "Cyberpunk" },
-  { href: "/blog", label: "Insights" },
-  { href: "/team", label: "Team" },
-];
+// Moon Logo component
+const MoonLogo = ({ className = "", dark = false }: { className?: string; dark?: boolean }) => (
+  <div className={`relative ${className}`}>
+    <Image
+      src="/moon-logo.png"
+      alt="Moon Reformer Pilates"
+      fill
+      className={`object-contain ${dark ? "invert" : ""}`}
+    />
+  </div>
+);
 
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<Language>("bs");
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+
+  const t = translations[language];
+
+  const navLinks = [
+    { href: "#about", label: t.nav.about },
+    { href: "#services", label: t.nav.services },
+    { href: "#location", label: t.nav.location },
+  ];
+
+  const scrollToSection = (href: string) => {
+    setMobileMenuOpen(false);
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const toggleLanguage = () => {
+    setLanguage(language === "bs" ? "en" : "bs");
+    setLangMenuOpen(false);
+  };
 
   return (
-    <div className="min-h-screen bg-dark-950 text-white overflow-x-hidden">
-      {/* Ambient background effects - hidden on mobile for performance */}
-      <div className="fixed inset-0 pointer-events-none hidden md:block">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand/5 rounded-full blur-[150px]" />
-        <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-brand-light/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-brand/3 rounded-full blur-[150px]" />
-      </div>
+    <div className="min-h-screen bg-white text-neutral-900 overflow-x-hidden">
+      {/* Subtle background pattern */}
+      <div className="fixed inset-0 pointer-events-none bg-dots-subtle opacity-50" />
 
       {/* Navigation */}
       <motion.header 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="fixed top-0 left-0 right-0 z-50"
+        className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-neutral-100"
       >
-        <div className="container mx-auto px-4 pt-4">
-          <nav className="px-6 py-4 glass rounded-2xl">
+        <div className="container mx-auto px-4">
+          <nav className="py-4">
             <div className="flex items-center justify-between">
-              <Link href="/" className="flex items-center">
-                {/* White logo version for dark glass background */}
-                <Image
-                  src="/logo-red.png"
-                  alt="MITA Agency"
-                  width={220}
-                  height={55}
-                  className="h-10 md:h-12 w-auto brightness-0 invert"
-                  priority
-                />
+              <Link href="/">
+                <MoonLogo className="w-28 h-12" dark />
               </Link>
               
               {/* Desktop Navigation */}
               <div className="hidden md:flex items-center gap-8">
                 {navLinks.map((link) => (
-                  <Link 
+                  <button 
                     key={link.href}
-                    href={link.href} 
-                    className="text-dark-400 hover:text-white transition-colors animated-underline"
+                    onClick={() => scrollToSection(link.href)}
+                    className="text-neutral-600 hover:text-neutral-900 transition-colors animated-underline text-sm tracking-wide"
                   >
                     {link.label}
-                  </Link>
+                  </button>
                 ))}
               </div>
 
-              {/* Desktop CTA button */}
-              <div className="hidden md:flex items-center">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand text-white rounded-xl font-semibold hover:bg-brand-dark transition-colors"
+              {/* Desktop Language Switcher & CTA */}
+              <div className="hidden md:flex items-center gap-4">
+                {/* Language Switcher */}
+                <button
+                  onClick={toggleLanguage}
+                  className="flex items-center gap-2 px-3 py-2 rounded-full hover:bg-neutral-100 transition-colors text-sm"
                 >
-                  Let&apos;s Talk
+                  <Globe className="w-4 h-4 text-neutral-500" />
+                  <span className="font-medium uppercase">{language}</span>
+                </button>
+
+                <a
+                  href="https://instagram.com/moon.reformer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-moon text-white rounded-full text-sm font-medium hover:bg-moon-dark transition-colors"
+                >
+                  {t.nav.contact}
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </a>
               </div>
 
-              {/* Mobile Hamburger Button */}
-              <button
-                onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden p-2 rounded-xl glass hover:bg-white/10 transition-colors"
-                aria-label="Open menu"
-              >
-                <Menu className="w-6 h-6" />
-              </button>
+              {/* Mobile: Language + Hamburger */}
+              <div className="flex md:hidden items-center gap-2">
+                <button
+                  onClick={toggleLanguage}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-neutral-100 transition-colors text-sm"
+                >
+                  <Globe className="w-4 h-4 text-neutral-500" />
+                  <span className="font-medium uppercase text-xs">{language}</span>
+                </button>
+                <button
+                  onClick={() => setMobileMenuOpen(true)}
+                  className="p-2 rounded-full hover:bg-neutral-100 transition-colors"
+                  aria-label="Open menu"
+                >
+                  <Menu className="w-6 h-6" />
+                </button>
+              </div>
             </div>
           </nav>
         </div>
@@ -140,13 +367,11 @@ export default function HomePage() {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-[100] md:hidden"
           >
-            {/* Background overlay - solid on mobile for performance */}
             <div 
-              className="absolute inset-0 bg-dark-950"
+              className="absolute inset-0 bg-white"
               onClick={() => setMobileMenuOpen(false)}
             />
             
-            {/* Menu content */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -156,19 +381,13 @@ export default function HomePage() {
             >
               {/* Mobile Header */}
               <div className="container mx-auto px-4 pt-4">
-                <div className="px-6 py-4 flex items-center justify-between">
-                  <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center">
-                    <Image
-                      src="/logo-red.png"
-                      alt="MITA Agency"
-                      width={180}
-                      height={45}
-                      className="h-10 w-auto brightness-0 invert"
-                    />
+                <div className="py-4 flex items-center justify-between">
+                  <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                    <MoonLogo className="w-28 h-12" dark />
                   </Link>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 rounded-xl glass hover:bg-white/10 transition-colors"
+                    className="p-2 rounded-full hover:bg-neutral-100 transition-colors"
                     aria-label="Close menu"
                   >
                     <X className="w-6 h-6" />
@@ -186,43 +405,42 @@ export default function HomePage() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: 0.2 + i * 0.1 }}
                     >
-                      <Link
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block py-4 text-4xl font-display font-bold text-white hover:text-brand transition-colors"
+                      <button
+                        onClick={() => scrollToSection(link.href)}
+                        className="block py-4 text-4xl font-display font-medium text-neutral-900 hover:text-moon transition-colors"
                       >
                         {link.label}
-                      </Link>
+                      </button>
                     </motion.div>
                   ))}
                 </nav>
 
-                {/* Mobile CTA Button */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.6 }}
                   className="mt-12"
                 >
-                  <Link
-                    href="/contact"
+                  <a
+                    href="https://instagram.com/moon.reformer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 w-full px-8 py-4 bg-brand text-white rounded-xl font-semibold text-lg hover:bg-brand-dark transition-colors"
+                    className="flex items-center justify-center gap-2 w-full px-8 py-4 bg-moon text-white rounded-full font-medium text-lg hover:bg-moon-dark transition-colors"
                   >
-                    Let&apos;s Talk
+                    {t.nav.contact}
                     <ArrowRight className="w-5 h-5" />
-                  </Link>
+                  </a>
                 </motion.div>
               </div>
 
-              {/* Mobile Footer */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3, delay: 0.7 }}
                 className="px-8 pb-8 text-center"
               >
-                <p className="text-dark-500 text-sm">info@mita.ba</p>
+                <p className="text-neutral-500 text-sm">hello@moonpilates.ba</p>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -230,77 +448,63 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-32 pb-20">
-        <div className="absolute inset-0 bg-grid opacity-50" />
+      <section className="relative min-h-screen flex items-center pt-20">
+        {/* Decorative elements */}
+        <div className="absolute top-1/4 right-10 w-64 h-64 bg-moon/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 left-10 w-48 h-48 bg-sage-200/50 rounded-full blur-3xl" />
         
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
             initial="initial"
             animate="animate"
             variants={staggerContainer}
-            className="max-w-5xl mx-auto text-center"
+            className="max-w-4xl mx-auto text-center"
           >
-            {/* Badge */}
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-8">
-              <span className="w-2 h-2 bg-brand rounded-full animate-pulse" />
-              <span className="text-sm text-dark-300">AI-Powered Marketing Agency</span>
+            {/* Moon icon */}
+            <motion.div variants={fadeInUp} className="mb-8">
+              <MoonLogo className="w-48 h-16 mx-auto" dark />
             </motion.div>
 
             {/* Main headline */}
+            <motion.p 
+              variants={fadeInUp}
+              className="text-moon tracking-[0.3em] uppercase text-sm mb-6"
+            >
+              {t.hero.tagline}
+            </motion.p>
+
             <motion.h1 
               variants={fadeInUp}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold leading-[0.95] tracking-tight mb-6"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-8"
             >
-              Marketing that
-              <br />
-              <span className="text-gradient">thinks ahead</span>
+              {t.hero.title}
             </motion.h1>
 
             <motion.p 
               variants={fadeInUp}
-              className="text-lg sm:text-xl text-dark-400 max-w-2xl mx-auto mb-10"
+              className="text-lg sm:text-xl text-neutral-600 max-w-2xl mx-auto mb-12"
             >
-              We combine human creativity with artificial intelligence to deliver 
-              marketing campaigns that predict trends, personalize at scale, and 
-              drive unprecedented growth.
+              {t.hero.subtitle}
             </motion.p>
 
             {/* CTA buttons */}
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand text-white rounded-xl font-semibold text-lg hover:bg-brand-dark transition-colors"
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="https://instagram.com/moon.reformer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-moon text-white rounded-full font-medium hover:bg-moon-dark transition-all hover:shadow-lg"
               >
-                Start Your Project
+                {t.hero.cta}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/portfolio"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 glass rounded-xl font-semibold text-lg hover:bg-white/10 transition-colors"
+              </a>
+              <button
+                onClick={() => scrollToSection('#about')}
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 border border-neutral-300 rounded-full font-medium hover:bg-neutral-50 transition-colors"
               >
-                <Play className="w-5 h-5" />
-                View Our Work
-              </Link>
-            </motion.div>
-
-            {/* Stats row */}
-            <motion.div 
-              variants={fadeInUp}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
-            >
-              {[
-                { value: "150+", label: "Projects Delivered" },
-                { value: "3.2x", label: "Average ROI" },
-                { value: "50M+", label: "Reach Generated" },
-                { value: "98%", label: "Client Satisfaction" },
-              ].map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div className="text-3xl sm:text-4xl font-display font-bold text-gradient mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-dark-500">{stat.label}</div>
-                </div>
-              ))}
+                {t.hero.learnMore}
+                <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
+              </button>
             </motion.div>
           </motion.div>
         </div>
@@ -310,385 +514,429 @@ export default function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-12 left-1/2 -translate-x-1/2"
         >
-          <div className="w-6 h-10 rounded-full border-2 border-dark-700 flex items-start justify-center p-2">
+          <div className="w-6 h-10 rounded-full border-2 border-neutral-300 flex items-start justify-center p-2">
             <motion.div 
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1.5 h-1.5 bg-brand rounded-full"
+              className="w-1.5 h-1.5 bg-moon rounded-full"
             />
           </div>
         </motion.div>
       </section>
 
-      {/* Marquee Section */}
-      <section className="py-8 border-y border-dark-800 overflow-hidden">
-        <div className="animate-marquee flex whitespace-nowrap">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex items-center gap-12 mx-6">
-              {[
-                "AI Strategy", "Content Creation", "Performance Marketing", 
-                "Brand Development", "Social Media", "Analytics", 
-                "Automation", "Lead Generation"
-              ].map((item, i) => (
-                <span key={i} className="text-2xl font-display font-bold text-dark-700 flex items-center gap-4">
-                  {item}
-                  <Sparkles className="w-6 h-6 text-brand/50" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* AI Services Section */}
-      <section className="py-24 sm:py-32 relative">
+      {/* About Section */}
+      <section id="about" className="py-24 sm:py-32 bg-sage-50/50">
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl mb-16"
+            className="max-w-3xl mx-auto text-center mb-16"
           >
-            <span className="text-brand font-semibold mb-4 block">WHAT WE DO</span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-6">
-              AI-driven services for the <span className="text-gradient">modern era</span>
+            <span className="text-moon tracking-[0.2em] uppercase text-sm mb-4 block">{t.about.label}</span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium mb-8">
+              {t.about.title}
             </h2>
-            <p className="text-lg text-dark-400">
-              We leverage cutting-edge AI technology to transform your marketing efforts. 
-              From predictive analytics to automated content creation, we&apos;re at the forefront of innovation.
+            <p className="text-lg text-neutral-600 leading-relaxed">
+              {t.about.intro}
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: BrainCircuit,
-                title: "AI Content Strategy",
-                description: "AI-powered content planning that analyzes trends, audience behavior, and competitive landscape to create winning strategies.",
-                features: ["Trend prediction", "Audience insights", "Content calendar"]
-              },
-              {
-                icon: Bot,
-                title: "Chatbot & Automation",
-                description: "Custom AI chatbots and marketing automation that engage customers 24/7 and nurture leads automatically.",
-                features: ["24/7 engagement", "Lead qualification", "Smart routing"]
-              },
-              {
-                icon: Target,
-                title: "Predictive Targeting",
-                description: "Machine learning algorithms that identify your ideal customers and optimize ad spend for maximum ROI.",
-                features: ["Lookalike audiences", "Bid optimization", "Attribution modeling"]
-              },
-              {
-                icon: MessageSquare,
-                title: "AI Copywriting",
-                description: "Generate high-converting copy at scale using AI trained on millions of successful campaigns.",
-                features: ["A/B testing at scale", "Personalization", "Multi-language"]
-              },
-              {
-                icon: BarChart3,
-                title: "Intelligent Analytics",
-                description: "Real-time dashboards with AI-powered insights that surface opportunities and predict outcomes.",
-                features: ["Anomaly detection", "Forecasting", "Custom reports"]
-              },
-              {
-                icon: Rocket,
-                title: "Growth Engineering",
-                description: "Full-stack growth hacking combining AI tools, automation, and human expertise for explosive results.",
-                features: ["Funnel optimization", "Viral loops", "Retention systems"]
-              }
-            ].map((service, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group p-8 glass rounded-2xl hover:bg-white/10 transition-all duration-300 hover-lift"
-              >
-                <div className="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-brand/20 transition-all">
-                  <service.icon className="w-7 h-7 text-brand" />
-                </div>
-                <h3 className="text-xl font-display font-bold mb-3">{service.title}</h3>
-                <p className="text-dark-400 mb-6">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm text-dark-500">
-                      <CheckCircle2 className="w-4 h-4 text-brand" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-4xl mx-auto mb-20"
+          >
+            <p className="text-center text-neutral-600 leading-relaxed text-lg">
+              {t.about.description}
+            </p>
+          </motion.div>
+
+          {/* Features grid */}
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="p-8 bg-white rounded-2xl shadow-soft hover-lift"
+            >
+              <div className="w-14 h-14 rounded-full bg-moon/10 flex items-center justify-center mb-6">
+                <Users className="w-7 h-7 text-moon" />
+              </div>
+              <h3 className="text-2xl font-display font-medium mb-3">{t.about.instructors}</h3>
+              <p className="text-neutral-600">{t.about.instructorsDesc}</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="p-8 bg-white rounded-2xl shadow-soft hover-lift"
+            >
+              <div className="w-14 h-14 rounded-full bg-moon/10 flex items-center justify-center mb-6">
+                <Heart className="w-7 h-7 text-moon" />
+              </div>
+              <h3 className="text-2xl font-display font-medium mb-3">{t.about.care}</h3>
+              <p className="text-neutral-600">{t.about.careDesc}</p>
+            </motion.div>
           </div>
 
-          <motion.div 
+          {/* Philosophy */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-12 text-center"
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto"
           >
-            <Link 
-              href="/services"
-              className="inline-flex items-center gap-2 text-brand font-semibold hover:gap-3 transition-all"
-            >
-              Explore all services
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Portfolio Preview */}
-      <section className="py-24 sm:py-32 bg-dark-900/50 relative">
-        <div className="absolute inset-0 bg-grid-dense opacity-30" />
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16"
-          >
-            <div>
-              <span className="text-brand-light font-semibold mb-4 block">SELECTED WORK</span>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold">
-                Projects that <span className="text-gradient">deliver</span>
-              </h2>
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-display font-medium mb-4">{t.about.philosophyTitle}</h3>
             </div>
-            <Link 
-              href="/portfolio"
-              className="inline-flex items-center gap-2 px-6 py-3 glass rounded-xl font-semibold hover:bg-white/10 transition-colors"
-            >
-              View all projects
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {t.about.philosophy.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                  className="flex items-start gap-3 p-4"
+                >
+                  <Sparkles className="w-5 h-5 text-moon flex-shrink-0 mt-0.5" />
+                  <span className="text-neutral-700">{item}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Powered by badge */}
+            <div className="mt-16 text-center">
+              <p className="text-sm text-neutral-400 mb-2">{t.about.poweredBy}</p>
+              <p className="text-lg font-display font-medium text-moon">Bezdrob Transformation Program</p>
+            </div>
           </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                title: "TechFlow SaaS Launch",
-                category: "AI Campaign",
-                metrics: "+340% signups",
-                gradient: "from-brand to-brand-light"
-              },
-              {
-                title: "GreenLeaf Rebrand",
-                category: "Brand Strategy",
-                metrics: "2M reach",
-                gradient: "from-emerald-600 to-teal-600"
-              },
-              {
-                title: "FinanceHub Growth",
-                category: "Performance Marketing",
-                metrics: "4.5x ROAS",
-                gradient: "from-amber-600 to-orange-600"
-              },
-              {
-                title: "HealthPlus Automation",
-                category: "Marketing Automation",
-                metrics: "78% time saved",
-                gradient: "from-violet-600 to-indigo-600"
-              }
-            ].map((project, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer hover-lift"
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-90`} />
-                <div className="absolute inset-0 bg-dark-950/40" />
-                
-                {/* Content */}
-                <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                  <span className="text-sm font-medium text-white/70 mb-2">{project.category}</span>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold mb-3">{project.title}</h3>
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-white" />
-                    <span className="font-semibold text-white">{project.metrics}</span>
-                  </div>
-                </div>
-
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-dark-950/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="flex items-center gap-2 font-semibold">
-                    View Case Study
-                    <ArrowUpRight className="w-5 h-5" />
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Why Choose Us / Process */}
-      <section className="py-24 sm:py-32 relative">
+      {/* Services Section */}
+      <section id="services" className="py-24 sm:py-32">
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto mb-16"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-brand font-semibold mb-4 block">WHY MITA</span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-6">
-              Not your average agency
+            <span className="text-moon tracking-[0.2em] uppercase text-sm mb-4 block">{t.services.label}</span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium mb-6">
+              {t.services.title}
             </h2>
-            <p className="text-lg text-dark-400">
-              We&apos;re engineers, data scientists, and creative strategists who believe 
-              marketing should be measurable, automated, and constantly improving.
+            <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
+              {t.services.subtitle}
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                icon: Cpu,
-                title: "AI-First Approach",
-                description: "Every strategy is enhanced with AI tools we build and customize for your needs."
-              },
-              {
-                icon: Zap,
-                title: "Speed to Market",
-                description: "Launch campaigns 3x faster with our automated workflows and AI assistance."
-              },
-              {
-                icon: BarChart3,
-                title: "Data Obsessed",
-                description: "Real-time analytics and weekly optimization ensure continuous improvement."
-              },
-              {
-                icon: Megaphone,
-                title: "Full Transparency",
-                description: "Access to all data, clear reporting, and no hidden fees. Ever."
-              }
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="text-center"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-dark-800 flex items-center justify-center mx-auto mb-6 border border-dark-700">
-                  <item.icon className="w-8 h-8 text-brand" />
+          {/* Pricing Cards */}
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+            {/* Group Training */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white rounded-3xl border border-neutral-200 p-8 hover-lift"
+            >
+              <div className="w-12 h-12 rounded-full bg-moon/10 flex items-center justify-center mb-6">
+                <Users className="w-6 h-6 text-moon" />
+              </div>
+              <h3 className="text-2xl font-display font-medium mb-2">{t.services.group.title}</h3>
+              <p className="text-neutral-500 mb-8">{t.services.group.ratio}</p>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.group.dropIn}</span>
+                  <span className="font-medium text-lg">50 BAM</span>
                 </div>
-                <h3 className="text-xl font-display font-bold mb-3">{item.title}</h3>
-                <p className="text-dark-400">{item.description}</p>
-              </motion.div>
-            ))}
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.group.sessions4}</span>
+                  <span className="font-medium text-lg">130 BAM</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.group.sessions8}</span>
+                  <span className="font-medium text-lg">230 BAM</span>
+                </div>
+                <div className="flex justify-between items-center py-3">
+                  <span className="text-neutral-600">{t.services.group.sessions12}</span>
+                  <span className="font-medium text-lg">310 BAM</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Friends Group */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-moon text-white rounded-3xl p-8 hover-lift relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-6">
+                  <Heart className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-display font-medium mb-2">{t.services.friends.title}</h3>
+                <p className="text-white/70 mb-8">{t.services.friends.desc}</p>
+                
+                <div className="space-y-4 mb-8">
+                  <div className="flex justify-between items-center py-3 border-b border-white/20">
+                    <span className="text-white/80">{t.services.friends.sessions4}</span>
+                    <span className="font-medium text-lg">150 BAM</span>
+                  </div>
+                  <div className="flex justify-between items-center py-3 border-b border-white/20">
+                    <span className="text-white/80">{t.services.friends.sessions8}</span>
+                    <span className="font-medium text-lg">280 BAM</span>
+                  </div>
+                  <div className="flex justify-between items-center py-3">
+                    <span className="text-white/80">{t.services.friends.sessions12}</span>
+                    <span className="font-medium text-lg">390 BAM</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Private Sessions */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white rounded-3xl border border-neutral-200 p-8 hover-lift"
+            >
+              <div className="w-12 h-12 rounded-full bg-moon/10 flex items-center justify-center mb-6">
+                <User className="w-6 h-6 text-moon" />
+              </div>
+              <h3 className="text-2xl font-display font-medium mb-2">{t.services.private.title}</h3>
+              <p className="text-neutral-500 mb-8">{t.services.private.desc}</p>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.private.dropIn}</span>
+                  <span className="font-medium text-lg">60 BAM</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.private.sessions4}</span>
+                  <span className="font-medium text-lg">220 BAM</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-neutral-100">
+                  <span className="text-neutral-600">{t.services.private.sessions8}</span>
+                  <span className="font-medium text-lg">420 BAM</span>
+                </div>
+                <div className="flex justify-between items-center py-3">
+                  <span className="text-neutral-600">{t.services.private.sessions12}</span>
+                  <span className="font-medium text-lg">600 BAM</span>
+                </div>
+              </div>
+            </motion.div>
           </div>
+
+          {/* Additional info */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-neutral-600 mb-8">
+              <div className="flex items-center gap-2">
+                <Check className="w-5 h-5 text-moon" />
+                <span>{t.services.duration}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-5 h-5 text-moon" />
+                <span>{t.services.premium}</span>
+              </div>
+            </div>
+            
+            <div className="p-6 bg-sage-50 rounded-2xl">
+              <p className="text-neutral-700">
+                <span className="font-medium">{t.services.appBooking}:</span> {t.services.appBookingDesc}
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 sm:py-32 bg-dark-900/50">
+      {/* Location Section */}
+      <section id="location" className="py-24 sm:py-32 bg-neutral-900 text-white">
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto mb-16"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-brand-light font-semibold mb-4 block">TESTIMONIALS</span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold">
-              Trusted by <span className="text-gradient">innovators</span>
+            <span className="text-moon-light tracking-[0.2em] uppercase text-sm mb-4 block">{t.location.label}</span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium mb-6">
+              {t.location.title}
             </h2>
+            <p className="text-lg text-neutral-400 max-w-2xl mx-auto">
+              {t.location.subtitle}
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "MITA transformed our entire marketing approach. Their AI tools helped us identify opportunities we never knew existed.",
-                author: "Sarah Chen",
-                role: "CMO, TechFlow",
-                avatar: "SC"
-              },
-              {
-                quote: "The ROI we've seen since partnering with MITA has been incredible. They don't just run campaigns—they engineer growth systems.",
-                author: "Marcus Webb",
-                role: "Founder, GreenLeaf",
-                avatar: "MW"
-              },
-              {
-                quote: "Finally, an agency that speaks our language. Their technical expertise and creative thinking are unmatched.",
-                author: "Lisa Park",
-                role: "VP Marketing, FinanceHub",
-                avatar: "LP"
-              }
-            ].map((testimonial, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="p-8 glass rounded-2xl"
-              >
-                <div className="flex gap-1 mb-6">
-                  {[...Array(5)].map((_, j) => (
-                    <Sparkles key={j} className="w-5 h-5 text-brand" />
-                  ))}
-                </div>
-                <p className="text-lg mb-6 text-dark-200">&quot;{testimonial.quote}&quot;</p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center font-bold text-white">
-                    {testimonial.avatar}
+          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Studio Information */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-8"
+            >
+              <div>
+                <h3 className="text-2xl font-display font-medium mb-6">{t.location.infoTitle}</h3>
+                
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-moon/20 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-5 h-5 text-moon-light" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.address}</p>
+                      <p className="text-neutral-400">Mula Mustafa Bašeskije 17</p>
+                      <p className="text-neutral-400">71000 Sarajevo</p>
+                      <p className="text-neutral-400">Bosnia and Herzegovina</p>
+                    </div>
                   </div>
-                  <div>
-                    <div className="font-semibold">{testimonial.author}</div>
-                    <div className="text-sm text-dark-500">{testimonial.role}</div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-moon/20 flex items-center justify-center flex-shrink-0">
+                      <Clock className="w-5 h-5 text-moon-light" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.hours}</p>
+                      <p className="text-neutral-400">{t.location.hoursWeekdays}</p>
+                      <p className="text-neutral-400">{t.location.hoursSunday}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-moon/20 flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-5 h-5 text-moon-light" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.email}</p>
+                      <a href="mailto:hello@moonpilates.ba" className="text-moon-light hover:text-moon-lighter transition-colors">
+                        hello@moonpilates.ba
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+            </motion.div>
+
+            {/* Getting Here */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-8"
+            >
+              <div>
+                <h3 className="text-2xl font-display font-medium mb-6">{t.location.directionsTitle}</h3>
+                <p className="text-neutral-400 mb-8">
+                  {t.location.directionsIntro}
+                </p>
+                
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center flex-shrink-0">
+                      <Train className="w-5 h-5 text-neutral-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.byTram}</p>
+                      <p className="text-neutral-400 text-sm">{t.location.byTramDesc}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center flex-shrink-0">
+                      <Car className="w-5 h-5 text-neutral-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.byCar}</p>
+                      <p className="text-neutral-400 text-sm">{t.location.byCarDesc}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center flex-shrink-0">
+                      <Footprints className="w-5 h-5 text-neutral-400" />
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">{t.location.onFoot}</p>
+                      <p className="text-neutral-400 text-sm">{t.location.onFootDesc}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="py-24 sm:py-32 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand/10 rounded-full blur-[200px]" />
-        </div>
+        <div className="absolute inset-0 bg-sage-50" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-moon/5 rounded-full blur-3xl" />
         
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-3xl mx-auto text-center"
           >
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6">
-              Ready to outperform your competition?
+            <MoonLogo className="w-40 h-12 mx-auto mb-8" dark />
+            
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium mb-6">
+              {t.cta.title}
             </h2>
-            <p className="text-xl text-dark-400 mb-10 max-w-2xl mx-auto">
-              Let&apos;s discuss how AI-powered marketing can transform your business. 
-              Book a free strategy call today.
+            <p className="text-xl text-neutral-600 mb-4">
+              {t.cta.subtitle}
             </p>
+            <p className="text-neutral-500 mb-10">
+              {t.cta.contact}
+            </p>
+            
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand text-white rounded-xl font-semibold text-lg hover:bg-brand-dark transition-colors"
-              >
-                Book Strategy Call
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
               <a
-                href="mailto:info@mita.ba"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 glass rounded-xl font-semibold text-lg hover:bg-white/10 transition-colors"
+                href="https://instagram.com/moon.reformer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-neutral-900 text-white rounded-full font-medium hover:bg-neutral-800 transition-colors"
               >
-                info@mita.ba
+                <Instagram className="w-5 h-5" />
+                @moon.reformer
+              </a>
+              <a
+                href="mailto:hello@moonpilates.ba"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-neutral-300 rounded-full font-medium hover:bg-white transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+                hello@moonpilates.ba
               </a>
             </div>
           </motion.div>
@@ -696,78 +944,29 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-16 border-t border-dark-800">
+      <footer className="py-12 border-t border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-            <div>
-              <Link href="/" className="inline-block mb-6">
-                {/* Red logo for footer (dark background) */}
-                <Image
-                  src="/logo-red.png"
-                  alt="MITA Agency"
-                  width={200}
-                  height={50}
-                  className="h-11 w-auto"
-                />
-              </Link>
-              <p className="text-dark-500 mb-6">
-                AI-powered marketing agency for companies that want to stay ahead.
-              </p>
-              <div className="flex gap-3">
-                {socialLinks.map((social) => (
-                  <a 
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="w-10 h-10 rounded-lg bg-dark-800 flex items-center justify-center text-dark-400 hover:text-white hover:bg-brand transition-colors"
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
-                ))}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <MoonLogo className="w-24 h-8" dark />
+              <div>
+                <p className="font-display font-medium">Moon Reformer Pilates</p>
+                <p className="text-sm text-neutral-500">{t.footer.tagline}</p>
               </div>
             </div>
             
-            <div>
-              <h4 className="font-display font-bold mb-6">Get in Touch</h4>
-              <ul className="space-y-3 text-dark-400">
-                <li>Maršala Tita 22</li>
-                <li>Sarajevo 71000</li>
-                <li>Bosnia i Hercegovina</li>
-                <li className="pt-2">Email: info@mita.ba</li>
-                <li>Tel: +387 33 27 85 00</li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-display font-bold mb-6">Company</h4>
-              <ul className="space-y-3 text-dark-400">
-                <li><Link href="/team" className="hover:text-white transition-colors">About Us</Link></li>
-                <li><Link href="/portfolio" className="hover:text-white transition-colors">Case Studies</Link></li>
-                <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-                <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-display font-bold mb-6">Services</h4>
-              <ul className="space-y-3 text-dark-400">
-                <li><Link href="/services" className="hover:text-white transition-colors">AI Content Strategy</Link></li>
-                <li><Link href="/services" className="hover:text-white transition-colors">Marketing Automation</Link></li>
-                <li><Link href="/services" className="hover:text-white transition-colors">Performance Marketing</Link></li>
-                <li><Link href="/services" className="hover:text-white transition-colors">Brand Development</Link></li>
-              </ul>
+            <div className="flex items-center gap-6 text-sm text-neutral-500">
+              <a href="mailto:hello@moonpilates.ba" className="hover:text-neutral-900 transition-colors">
+                hello@moonpilates.ba
+              </a>
+              <span>•</span>
+              <span>Mula Mustafa Bašeskije 17, Sarajevo</span>
             </div>
           </div>
           
-          <div className="pt-8 border-t border-dark-800 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-dark-500 text-sm">
-              © 2026 MITA Agency. All rights reserved.
-            </p>
-            <p className="text-dark-600 text-sm flex items-center gap-2">
-              <span className="w-2 h-2 bg-brand rounded-full animate-pulse" />
-              Crafted with code, not WordPress
+          <div className="mt-8 pt-8 border-t border-neutral-100 text-center">
+            <p className="text-sm text-neutral-400">
+              {t.footer.rights}
             </p>
           </div>
         </div>
